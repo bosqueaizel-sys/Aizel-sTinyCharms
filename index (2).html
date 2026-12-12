@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Dangleberry, a cute pastel keychain and phone charm shop with cart, stock tracking, login and checkout.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dangleberry – cute keychain shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF1F5;--card:#fff;--ink:#5B2A40;--muted:#8F5F74;--pink:#FFC9DA;--pink2:#FF9CBD;--deep:#C93E74;--on-deep:#fff;--line:#FFD6E4;--mint:#CFF3E2;--mint-ink:#1F6B4C;--amber:#FFE9B8;--amber-ink:#7A4B00;--grey:#EADFE4;--grey-ink:#6F5963;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1520;--card:#3A1F2D;--ink:#FFE8F0;--muted:#D9A9BC;--pink:#5A2B41;--deep:#FF9CBD;--on-deep:#3A1226;--line:#55283C;--mint:#1F4A39;--mint-ink:#BFF2DA;--amber:#4D3A12;--amber-ink:#FFE2A0;--grey:#4A3640;--grey-ink:#D9C3CC;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1520;--card:#3A1F2D;--ink:#FFE8F0;--muted:#D9A9BC;--pink:#5A2B41;--deep:#FF9CBD;--on-deep:#3A1226;--line:#55283C;--mint:#1F4A39;--mint-ink:#BFF2DA;--amber:#4D3A12;--amber-ink:#FFE2A0;--grey:#4A3640;--grey-ink:#D9C3CC;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+h1,h2,h3,.brand{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px dashed var(--line);display:flex;align-items:center;gap:12px;padding:12px max(16px,4vw)}
+.brand{font-size:1.6rem;color:var(--deep);display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:22px;height:22px;border:5px solid var(--pink2);border-radius:50%;display:inline-block}
+.icon-btn{position:relative;background:var(--pink);border:0;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:800}
+.icon-btn b{position:absolute;top:-6px;right:-4px;background:var(--deep);color:var(--on-deep);border-radius:999px;min-width:22px;height:22px;font-size:.8rem;display:grid;place-items:center;padding:0 5px}
+.banner{background:var(--pink);text-align:center;padding:8px 16px;font-weight:600;font-size:.95rem}
+main{max-width:1100px;margin:0 auto;padding:28px max(16px,4vw) 48px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;color:var(--deep);max-width:14ch}
+.hero p{color:var(--muted);max-width:46ch;margin:10px 0 22px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:34px}
+.tools input,.tools select,.field{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-width:0}
+.tools input{flex:1 1 200px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:40px 22px}
+.tag{position:relative;background:var(--card);border:2px solid var(--line);border-radius:26px 26px 32px 32px;padding:34px 14px 14px;transform-origin:50% -14px;transition:transform .5s}
+.tag::before{content:"";position:absolute;top:-16px;left:50%;margin-left:-14px;width:28px;height:28px;border:5px solid var(--pink2);border-radius:50%;z-index:2}
+.tag::after{content:"";position:absolute;top:8px;left:50%;margin-left:-7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.tag:not(.out):hover{animation:sway .9s ease-in-out}}
+@keyframes sway{20%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}70%{transform:rotate(1.5deg)}}
+.art{aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:20px;display:grid;place-items:center;font-size:3.6rem}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns .add{font-size:.85rem;padding:11px 4px}.buy{border:2px solid var(--deep);background:transparent;color:var(--deep);border-radius:14px;padding:9px 4px;font-weight:800;font-size:.85rem;cursor:pointer}.buy:hover{background:var(--pink)}
+@media(max-width:600px){.btns{grid-template-columns:1fr}}
+.miss{position:absolute;left:6px;right:6px;bottom:6px;font-size:.66rem;line-height:1.25;background:var(--card);color:var(--muted);padding:3px 6px;border-radius:8px;text-align:center;font-family:Nunito,system-ui,sans-serif}.em .miss{display:none}.art img,.em img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.out .art{filter:grayscale(.85);opacity:.7}
+.info h3{font-size:1.05rem;margin-top:12px}.cat{margin:0;color:var(--muted);font-size:.85rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.row b{font-size:1.15rem;color:var(--deep)}
+.st{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px}
+.st.ok{background:var(--mint);color:var(--mint-ink)}.st.low{background:var(--amber);color:var(--amber-ink)}.st.no{background:var(--grey);color:var(--grey-ink)}
+.add,.primary{width:100%;border:0;border-radius:14px;padding:11px;background:var(--deep);color:var(--on-deep);font-weight:800;cursor:pointer}
+.add:disabled,.primary:disabled{background:var(--grey);color:var(--grey-ink);cursor:not-allowed}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.scrim{position:fixed;inset:0;background:rgba(60,20,40,.45);z-index:40;display:none}.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:50;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:2px dashed var(--line)}
+.x{background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.items{flex:1;overflow:auto;padding:10px 18px}
+.item{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .em{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;position:relative;overflow:hidden}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:800}
+.rm{background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;font-size:.85rem}
+.sum{padding:14px 18px;border-top:2px dashed var(--line);background:var(--card)}
+.sum div{display:flex;justify-content:space-between;margin:3px 0}.sum .tot{font-weight:800;font-size:1.15rem;color:var(--deep)}
+.vrow{display:flex;gap:8px;margin-bottom:8px}.vrow input{flex:1;min-width:0}
+.vrow button{border:2px solid var(--deep);background:none;color:var(--deep);border-radius:12px;padding:0 14px;font-weight:800;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;padding:16px;overflow:auto}.modal.on{display:grid}
+.box{background:var(--bg);border-radius:26px;padding:22px;width:min(480px,100%);max-height:100%;overflow:auto;border:2px solid var(--line)}
+.box label{display:block;font-weight:600;margin:10px 0 4px}.box .field{width:100%}
+.pay{display:grid;gap:8px;margin:6px 0}
+.pay label{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;cursor:pointer}
+.pay input{accent-color:#C93E74}
+.pay label:has(input:checked){border-color:var(--deep)}
+.hint{color:var(--muted);font-size:.88rem;margin:4px 0 10px}.err{color:var(--deep);font-weight:600;min-height:1.4em}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:80;pointer-events:none;font-weight:600}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}.o{border-bottom:1px solid var(--line);padding:10px 0;font-size:.92rem}
+@media(max-width:600px){header{gap:8px;padding:10px 14px}.brand{font-size:1.25rem}.icon-btn{padding:8px 12px}.grid{grid-template-columns:repeat(2,1fr);gap:34px 12px}.art{font-size:2.6rem}.tag{padding:30px 10px 12px}.info h3{font-size:.95rem}.box{padding:18px}.banner{font-size:.85rem}.hero p{margin-bottom:16px}}
+footer{text-align:center;color:var(--muted);padding:26px 16px;border-top:2px dashed var(--line);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i></i>Aizel’s Tiny Charms</div>
+  <button class="icon-btn" id="acct">Log in</button>
+  <button class="icon-btn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+</header>
+<div class="banner">Free shipping on orders of ₱500 or more. Use code DANGLE10 for 10% off.</div>
+<main>
+  <section class="hero">
+    <h1>Tiny charms for your bag/phones</h1>
+    <p>Hand-picked keychains in every sweet shape. Stock is limited, so grab your favorite before it’s gone.</p>
+  </section>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search keychains" aria-label="Search keychains">
+    <select id="sort" class="field" aria-label="Sort"><option value="pop">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A to Z</option></select>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>We accept GCash, Maya, cards, bank transfer and cash on delivery. © Dangleberry <button class="rm" id="reset">Reset demo data</button></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="dh"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div class="vrow"><input class="field" id="vcode" placeholder="Voucher code" aria-label="Voucher code"><button id="applyV">Apply</button></div>
+    <div><span>Subtotal</span><span id="sub"></span></div>
+    <div><span>Discount</span><span id="disc"></span></div>
+    <div><span>Shipping</span><span id="ship"></span></div>
+    <div class="tot"><span>Total</span><span id="tot"></span></div>
+    <button class="primary" id="checkout" style="margin-top:10px">Checkout</button>
+  </div>
+</aside>
+
+<div class="modal" id="modal"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+{id:1,name:"Pink Teddy Charm",cat:"Teddies",price:75,stock:9,e:"🧸",bg:"#FFD9E6",img:"teddy1 (1)"},
+{id:2,name:"Brownie Bear Charm",cat:"Teddies",price:85,stock:6,e:"🧸",bg:"#FFE3CC",img:"teddy1 (2)"},
+{id:3,name:"Bunny Blush Charm",cat:"Teddies",price:99,stock:3,e:"🐰",bg:"#FFD3D3",img:"teddy1 (3)"},
+{id:4,name:"Blue Teddy Charm",cat:"Teddies",price:105,stock:0,e:"🧸",bg:"#DCE9FF",img:"teddy1 (4)"},
+{id:5,name:"Cream Teddy Charm",cat:"Teddies",price:125,stock:12,e:"🧸",bg:"#FFF1BF",img:"teddy1 (5)"},
+{id:6,name:"Heart Bag Charm",cat:"Hearts",price:79,stock:14,e:"💗",bg:"#FFC9D3",img:"heart"},
+{id:7,name:"Golden Heart Pearl Charm",cat:"Hearts",price:89,stock:5,e:"💛",bg:"#FFE9B8",img:"heart2"},
+{id:8,name:"Sweetheart Pearl Dangle",cat:"Hearts",price:69,stock:8,e:"🤍",bg:"#FFDCC8",img:"heart3"},
+{id:9,name:"Silver Heart Charm",cat:"Hearts",price:49,stock:2,e:"🩶",bg:"#E6E0EC",img:"heart4"},
+{id:10,name:"Cherry Ribbon Pearl Charm",cat:"Ribbons",price:59,stock:10,e:"🎀",bg:"#FFCBD6",img:"ribbon"},
+{id:11,name:"Cream Bow Charm",cat:"Ribbons",price:39,stock:7,e:"🎀",bg:"#FFF1E6",img:"ribbonss"},
+{id:12,name:"Lilac Bow Pearl Charm",cat:"Ribbons",price:59,stock:4,e:"🎀",bg:"#EBD9FF",img:"ribonnsss"},
+{id:13,name:"Simple Bead Chain",cat:"Ribbons",price:49,stock:11,e:"📿",bg:"#FFE0EA",img:"bead"},
+{id:14,name:"Peach Bloom Charm",cat:"Flowers",price:59,stock:11,e:"🌸",bg:"#FFDCC8",img:"flower"},
+{id:15,name:"Tulip Pearl Charm",cat:"Flowers",price:49,stock:6,e:"🌷",bg:"#FFD1DE",img:"flowersss (1)"},
+{id:16,name:"Daisy Garden Charm",cat:"Flowers",price:99,stock:16,e:"🌼",bg:"#FFF1BF",img:"flowersss (2)"},
+{id:17,name:"Sakura Blossom Charm",cat:"Flowers",price:89,stock:3,e:"🌸",bg:"#FFD9E6",img:"flowersss (3)"},
+{id:18,name:"Pink Petal Cluster",cat:"Flowers",price:49,stock:9,e:"🌺",bg:"#FFC9DA",img:"flowersss (4)"},
+{id:19,name:"Clay Charm Set",cat:"Flowers",price:199,stock:5,e:"🍥",bg:"#FFE3CC",img:"clay1"},
+{id:20,name:"Pink Coquette Phone Charm",cat:"Phone charms",price:69,stock:5,e:"📱",bg:"#EBD9FF",img:"phone2"},
+{id:21,name:"Pink Bow Phone Charm",cat:"Phone charms",price:79,stock:8,e:"🎀",bg:"#FFD9E6",img:"phone1"},
+{id:22,name:"Flower Lanyard Phone Strap",cat:"Phone charms",price:89,stock:0,e:"🌸",bg:"#FFDCE8",img:"phone3"},
+{id:23,name:"Drive Safe Girlie Charm",cat:"Ribbons",price:69,stock:10,e:"🚗",bg:"#FFD9E6",img:"bead2"},
+{id:24,name:"Tumbler Charm Set",cat:"Phone charms",price:129,stock:6,e:"🥤",bg:"#FFD3E0",img:"bead3"},
+{id:25,name:"Pearl Bow Strand Set",cat:"Ribbons",price:99,stock:4,e:"🎀",bg:"#FFCBD6",img:"bead4"},
+{id:26,name:"Pastel Pearl Phone Strap",cat:"Phone charms",price:89,stock:9,e:"📱",bg:"#FFE3CC",img:"bead5"},
+{id:27,name:"Pink Ribbon Bead Charm",cat:"Ribbons",price:59,stock:12,e:"🎀",bg:"#FFD9E6",img:"download (1)"},
+{id:28,name:"Flower Bead Phone Strap",cat:"Phone charms",price:79,stock:7,e:"🌸",bg:"#EBD9FF",img:"download (2)"},
+{id:29,name:"Pink Wristlet Strap",cat:"Phone charms",price:69,stock:2,e:"🔑",bg:"#FFE3CC",img:"download (3)"},
+{id:30,name:"Pink Tumbler Bead Charm",cat:"Phone charms",price:79,stock:8,e:"🥤",bg:"#FFD9E6",img:"download (4)"},
+{id:31,name:"Pink Bunny Bloom Charms",cat:"Flowers",price:99,stock:5,e:"🐰",bg:"#FFDCE8",img:"phone4"},
+{id:32,name:"Daisy Tumbler Charm",cat:"Flowers",price:59,stock:11,e:"🌼",bg:"#FFF1BF",img:"tumb1"}];
+const EXT=["jpg","jpeg","png","webp","jfif","avif","gif","bmp","svg","JPG","JPEG","PNG","WEBP"];
+function imgTag(p){if(p.bad)return `<small class="miss">Photo not found: ${p.img}</small>`;const x=p.ext?EXT.indexOf(p.ext):0;return `<img alt="" data-id="${p.id}" data-x="${x}" src="${encodeURI(p.img+"."+EXT[x])}">`}
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG"||!i.dataset.id)return;const p=find(i.dataset.id),n=+i.dataset.x+1;if(n<EXT.length){i.dataset.x=n;i.src=encodeURI(p.img+"."+EXT[n])}else{p.bad=1;i.insertAdjacentHTML("afterend",imgTag(p));i.remove()}},true);
+document.addEventListener("load",e=>{const i=e.target;if(i.tagName==="IMG"&&i.dataset.id)find(i.dataset.id).ext=EXT[+i.dataset.x]},true);
+const PAY=[["GCash","You’ll get a payment request in your GCash app."],["Maya","You’ll get a payment request in your Maya app."],["Credit or debit card","Card details are collected on a secure page after you place the order."],["Bank transfer","Transfer details are sent to your mobile number."],["Cash on delivery","Pay the rider when your order arrives."]];
+const $=s=>document.querySelector(s),peso=n=>"₱"+n.toLocaleString("en-PH");
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let users=store.get("db_users",[]),me=store.get("db_me",null),orders=store.get("db_orders",[]);
+let cart=store.get("db_cart",{}),cat="All",sort="pop",disc=0;
+const find=id=>P.find(p=>p.id==id);
+const savedStock=store.get("db_stock",null);if(savedStock)P.forEach(p=>{if(savedStock[p.id]!==undefined)p.stock=savedStock[p.id]});
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+
+function chips(){const c=["All",...new Set(P.map(p=>p.cat))];$("#chips").innerHTML=c.map(x=>`<button class="chip" aria-pressed="${x===cat}" data-c="${x}">${x}</button>`).join("")}
+function grid(){
+  const q=$("#search").value.trim().toLowerCase();
+  let l=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
+  if(sort==="lo")l.sort((a,b)=>a.price-b.price);if(sort==="hi")l.sort((a,b)=>b.price-a.price);if(sort==="az")l.sort((a,b)=>a.name.localeCompare(b.name));
+  $("#grid").innerHTML=l.length?l.map(p=>{
+    const out=p.stock<1,low=p.stock>0&&p.stock<=3,inCart=cart[p.id]||0;
+    const st=out?["no","Sold out"]:low?["low","Only "+p.stock+" left"]:["ok","Available, "+p.stock+" in stock"];
+    return `<article class="tag ${out?"out":""}"><div class="art" style="background:${p.bg}" aria-hidden="true"><span>${p.e}</span>${imgTag(p)}</div><div class="info"><h3>${p.name}</h3><p class="cat">${p.cat}</p><div class="row"><b>${peso(p.price)}</b><span class="st ${st[0]}">${st[1]}</span></div>${out?`<button class="add" disabled>Unavailable</button>`:`<div class="btns"><button class="add" data-id="${p.id}">${inCart?"Add more ("+inCart+")":"Add to cart"}</button><button class="buy" data-id="${p.id}">Buy now</button></div>`}</div></article>`}).join(""):`<p class="empty">No keychains match your search. Try another word or category.</p>`;
+}
+function totals(it=cart){
+  const sub=Object.entries(it).reduce((s,[id,n])=>s+find(id).price*n,0);
+  const d=Math.round(sub*disc),ship=!sub?0:sub>=500?0:49;
+  return{sub,d,ship,total:sub-d+ship};
+}
+function drawCart(){
+  store.set("db_cart",cart);
+  const ids=Object.keys(cart);
+  $("#count").textContent=ids.reduce((s,i)=>s+cart[i],0);
+  $("#items").innerHTML=ids.length?ids.map(id=>{const p=find(id);return `<div class="item"><div class="em" style="background:${p.bg}"><span>${p.e}</span>${imgTag(p)}</div><div><strong>${p.name}</strong><div>${peso(p.price)}</div><div class="qty"><button data-q="-1" data-id="${id}" aria-label="Decrease">−</button><span>${cart[id]}</span><button data-q="1" data-id="${id}" aria-label="Increase">+</button></div></div><button class="rm" data-rm="${id}">Remove</button></div>`}).join(""):`<p class="empty">Your cart is empty. Pick a charm to get started.</p>`;
+  const t=totals();
+  $("#sub").textContent=peso(t.sub);$("#disc").textContent=t.d?"−"+peso(t.d):"₱0";
+  $("#ship").textContent=t.ship?peso(t.ship):t.sub?"Free":"₱0";$("#tot").textContent=peso(t.total);
+  $("#checkout").disabled=!ids.length;
+}
+function add(id,n=1){const p=find(id),cur=cart[id]||0;
+  if(cur+n>p.stock){toast("Only "+p.stock+" in stock for "+p.name);return}
+  if(cur+n<1){delete cart[id]}else cart[id]=cur+n;
+  if(n>0)toast("Added "+p.name+" to cart");drawCart();grid()}
+function openCart(o){$("#drawer").classList.toggle("on",o);$("#scrim").classList.toggle("on",o)}
+
+$("#chips").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;chips();grid()}};
+$("#grid").onclick=e=>{const b=e.target.closest(".add,.buy");if(!b||b.disabled)return;const id=+b.dataset.id;
+  if(b.classList.contains("add"))add(id);
+  else{const go=()=>startCheckout({[id]:1});if(me)go();else authModal("Please log in or register to buy now.",go)}};
+$("#search").oninput=grid;$("#sort").onchange=e=>{sort=e.target.value;grid()};
+$("#openCart").onclick=()=>openCart(true);$("#closeCart").onclick=$("#scrim").onclick=()=>openCart(false);
+$("#items").onclick=e=>{const b=e.target;if(b.dataset.q)add(+b.dataset.id,+b.dataset.q);if(b.dataset.rm){delete cart[b.dataset.rm];drawCart();grid()}};
+$("#applyV").onclick=()=>{const v=$("#vcode").value.trim().toUpperCase();if(v==="DANGLE10"){disc=.1;toast("Voucher applied: 10% off")}else{disc=0;toast("That code isn’t valid")}drawCart()};
+
+function modal(h){$("#box").innerHTML=h;$("#modal").classList.add("on")}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+function startCheckout(items=cart){
+  openCart(false);const t=totals(items);
+  modal(`<h2>Checkout</h2>
+  <label for="nm">Full name</label><input class="field" id="nm" autocomplete="name">
+  <label for="ph">Mobile number</label><input class="field" id="ph" inputmode="tel" autocomplete="tel">
+  <label for="ad">Delivery address</label><input class="field" id="ad" autocomplete="street-address">
+  <label>Payment method</label>
+  <div class="pay">${PAY.map((p,i)=>`<label><input type="radio" name="pm" value="${i}" ${i?"":"checked"}>${p[0]}</label>`).join("")}</div>
+  <p class="hint" id="hint">${PAY[0][1]}</p>
+  <p class="hint">${Object.keys(items).map(id=>items[id]+" × "+find(id).name).join(", ")}</p>
+  <p><strong>Total to pay: ${peso(t.total)}</strong></p>
+  <p class="err" id="err"></p>
+  <button class="primary" id="place">Place order</button>
+  <button class="rm" style="margin-top:10px" id="back">Back to shopping</button>`);
+  document.querySelectorAll('[name=pm]').forEach(r=>r.onchange=()=>$("#hint").textContent=PAY[r.value][1]);
+  $("#back").onclick=closeModal;$("#nm").value=me.name;
+  $("#place").onclick=()=>{
+    const n=$("#nm").value.trim(),ph=$("#ph").value.trim(),ad=$("#ad").value.trim();
+    if(n.length<2){$("#err").textContent="Please enter your full name.";return}
+    if(!/^(09|\+?639)\d{9}$/.test(ph.replace(/[\s-]/g,""))){$("#err").textContent="Enter a valid PH mobile number, like 09123456789.";return}
+    if(ad.length<10){$("#err").textContent="Please enter your complete delivery address.";return}
+    for(const id in items){if(items[id]>find(id).stock){$("#err").textContent=find(id).name+" no longer has enough stock.";return}}
+    const pm=PAY[document.querySelector("[name=pm]:checked").value][0],no="DB-"+Math.floor(100000+Math.random()*900000),tot=totals(items).total;
+    const its=Object.keys(items).map(id=>items[id]+" × "+find(id).name);
+    for(const id in items)find(id).stock-=items[id];
+    orders.push({no,email:me.email,date:new Date().toLocaleString("en-PH"),items:its,pm,total:tot});store.set("db_orders",orders);
+    store.set("db_stock",Object.fromEntries(P.map(p=>[p.id,p.stock])));
+    if(items===cart){cart={};disc=0;$("#vcode").value=""}drawCart();grid();
+    modal(`<h2>Order placed!</h2><p>Thank you, <span id="who"></span>. Your order <strong>${no}</strong> is being packed.</p><p>Payment: ${pm}<br>Total: ${peso(tot)}</p><button class="primary" id="done">Keep shopping</button>`);
+    $("#who").textContent=n;$("#done").onclick=closeModal;
+  };
+}
+$("#checkout").onclick=()=>{if(me)startCheckout();else{openCart(false);authModal("Please log in or register to check out.",startCheckout)}};
+
+function acctBtn(){$("#acct").textContent=me?"Hi, "+me.name.split(" ")[0]:"Log in"}
+function authModal(msg,after){
+  modal(`<h2>Welcome</h2>${msg?`<p class="hint">${msg}</p>`:""}
+  <div class="chips"><button class="chip" data-t="in" aria-pressed="true">Log in</button><button class="chip" data-t="up" aria-pressed="false">Register</button></div>
+  <div id="nmw" hidden><label for="an">Full name</label><input class="field" id="an" autocomplete="name"></div>
+  <label for="ae">Email</label><input class="field" id="ae" type="email" autocomplete="email">
+  <label for="ap">Password (6+ characters)</label><input class="field" id="ap" type="password" autocomplete="current-password">
+  <p class="err" id="aerr"></p><button class="primary" id="ago">Log in</button>
+  <button class="rm" style="margin-top:10px" id="acl">Cancel</button>`);
+  let up=false;const err=m=>$("#aerr").textContent=m;
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{up=b.dataset.t==="up";document.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#nmw").hidden=!up;$("#ago").textContent=up?"Create account":"Log in";err("")});
+  $("#acl").onclick=closeModal;
+  $("#ago").onclick=()=>{
+    const em=$("#ae").value.trim().toLowerCase(),pw=$("#ap").value,nm=$("#an").value.trim();
+    if(!/^\S+@\S+\.\S+$/.test(em))return err("Enter a valid email address.");
+    if(up){
+      if(nm.length<2)return err("Please enter your full name.");
+      if(pw.length<6)return err("Password must be at least 6 characters.");
+      if(users.some(u=>u.email===em))return err("That email is already registered. Try logging in.");
+      users.push({name:nm,email:em,pw});store.set("db_users",users);me={name:nm,email:em};
+    }else{
+      const u=users.find(u=>u.email===em&&u.pw===pw);
+      if(!u)return err("Wrong email or password, or you haven’t registered yet.");
+      me={name:u.name,email:em};
+    }
+    store.set("db_me",me);acctBtn();closeModal();toast("Welcome, "+me.name);if(after)after();
+  };
+}
+function acctModal(){
+  modal(`<h2>Hi, <span id="un"></span></h2><p class="hint" id="um"></p><button class="primary" id="mo">My orders</button>
+  <button class="rm" style="margin-top:10px" id="lo">Log out</button> <button class="rm" id="cl">Close</button>`);
+  $("#un").textContent=me.name;$("#um").textContent=me.email;$("#cl").onclick=closeModal;
+  $("#lo").onclick=()=>{me=null;store.set("db_me",null);acctBtn();closeModal();toast("Logged out")};
+  $("#mo").onclick=()=>{const l=orders.filter(o=>o.email===me.email).reverse();
+    modal(`<h2>My orders</h2>${l.length?l.map(o=>`<div class="o"><strong>${esc(o.no)}</strong> on ${esc(o.date)}<br>${o.items.map(esc).join(", ")}<br>${esc(o.pm)}, total ${peso(o.total)}</div>`).join(""):`<p class="hint">No orders yet. Your finished orders will show up here.</p>`}<button class="primary" id="ok" style="margin-top:12px">Close</button>`);$("#ok").onclick=closeModal};
+}
+$("#acct").onclick=()=>me?acctModal():authModal("",null);
+$("#reset").onclick=()=>{["db_cart","db_stock","db_orders","db_users","db_me"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();openCart(false)}});
+acctBtn();chips();grid();drawCart();
+</script>
+</body>
+</html>
