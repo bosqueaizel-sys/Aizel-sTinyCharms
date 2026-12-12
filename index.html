@@ -39,6 +39,8 @@ main{max-width:1100px;margin:0 auto;padding:28px max(16px,4vw) 48px}
 @keyframes sway{20%{transform:rotate(4deg)}45%{transform:rotate(-3deg)}70%{transform:rotate(1.5deg)}}
 .art{aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:20px;display:grid;place-items:center;font-size:3.6rem}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btns .add{font-size:.85rem;padding:11px 4px}.buy{border:2px solid var(--deep);background:transparent;color:var(--deep);border-radius:14px;padding:9px 4px;font-weight:800;font-size:.85rem;cursor:pointer}.buy:hover{background:var(--pink)}
 @media(max-width:600px){.btns{grid-template-columns:1fr}}
+.rc{background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:14px 16px;margin:10px 0;font-size:.92rem}.rc h3{color:var(--deep);text-align:center}.rc p{margin:6px 0}.rc table{width:100%;border-collapse:collapse;margin:8px 0}.rc td{padding:3px 0}.rc td:last-child{text-align:right;white-space:nowrap;padding-left:10px}.rc .sep td{border-top:1px dashed var(--line);padding-top:6px}.rc .tot td{font-weight:800;color:var(--deep);border-top:1px solid var(--line)}
+@media print{body>*:not(#modal){display:none!important}#modal{position:static;display:block;padding:0}.box{border:0;max-height:none;overflow:visible}.noprint,.err{display:none!important}}
 .miss{position:absolute;left:6px;right:6px;bottom:6px;font-size:.66rem;line-height:1.25;background:var(--card);color:var(--muted);padding:3px 6px;border-radius:8px;text-align:center;font-family:Nunito,system-ui,sans-serif}.em .miss{display:none}.art img,.em img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .out .art{filter:grayscale(.85);opacity:.7}
 .info h3{font-size:1.05rem;margin-top:12px}.cat{margin:0;color:var(--muted);font-size:.85rem}
@@ -142,13 +144,13 @@ const P=[
 {id:21,name:"Pink Bow Phone Charm",cat:"Phone charms",price:79,stock:8,e:"🎀",bg:"#FFD9E6",img:"phone1"},
 {id:22,name:"Flower Lanyard Phone Strap",cat:"Phone charms",price:89,stock:0,e:"🌸",bg:"#FFDCE8",img:"phone3"},
 {id:23,name:"Drive Safe Girlie Charm",cat:"Ribbons",price:69,stock:10,e:"🚗",bg:"#FFD9E6",img:"bead2"},
-{id:24,name:"Tumbler Charm Set",cat:"Teddies",price:129,stock:6,e:"🥤",bg:"#FFD3E0",img:"bead3"},
+{id:24,name:"Tumbler Charm Set",cat:"Phone charms",price:129,stock:6,e:"🥤",bg:"#FFD3E0",img:"bead3"},
 {id:25,name:"Pearl Bow Strand Set",cat:"Ribbons",price:99,stock:4,e:"🎀",bg:"#FFCBD6",img:"bead4"},
 {id:26,name:"Pastel Pearl Phone Strap",cat:"Phone charms",price:89,stock:9,e:"📱",bg:"#FFE3CC",img:"bead5"},
 {id:27,name:"Pink Ribbon Bead Charm",cat:"Ribbons",price:59,stock:12,e:"🎀",bg:"#FFD9E6",img:"download (1)"},
 {id:28,name:"Flower Bead Phone Strap",cat:"Phone charms",price:79,stock:7,e:"🌸",bg:"#EBD9FF",img:"download (2)"},
-{id:29,name:"Pink Wristlet Strap",cat:"Flowers",price:69,stock:2,e:"🔑",bg:"#FFE3CC",img:"download (3)"},
-{id:30,name:"Pink Tumbler Bead Charm",cat:"Ribbons",price:79,stock:8,e:"🥤",bg:"#FFD9E6",img:"download (4)"},
+{id:29,name:"Pink Wristlet Strap",cat:"Phone charms",price:69,stock:2,e:"🔑",bg:"#FFE3CC",img:"download (3)"},
+{id:30,name:"Pink Tumbler Bead Charm",cat:"Phone charms",price:79,stock:8,e:"🥤",bg:"#FFD9E6",img:"download (4)"},
 {id:31,name:"Pink Bunny Bloom Charms",cat:"Flowers",price:99,stock:5,e:"🐰",bg:"#FFDCE8",img:"phone4"},
 {id:32,name:"Daisy Tumbler Charm",cat:"Flowers",price:59,stock:11,e:"🌼",bg:"#FFF1BF",img:"tumb1"}];
 const EXT=["jpg","jpeg","png","webp","jfif","avif","gif","bmp","svg","JPG","JPEG","PNG","WEBP"];
@@ -230,18 +232,25 @@ function startCheckout(items=cart){
     if(!/^(09|\+?639)\d{9}$/.test(ph.replace(/[\s-]/g,""))){$("#err").textContent="Enter a valid PH mobile number, like 09123456789.";return}
     if(ad.length<10){$("#err").textContent="Please enter your complete delivery address.";return}
     for(const id in items){if(items[id]>find(id).stock){$("#err").textContent=find(id).name+" no longer has enough stock.";return}}
-    const pm=PAY[document.querySelector("[name=pm]:checked").value][0],no="DB-"+Math.floor(100000+Math.random()*900000),tot=totals(items).total;
-    const its=Object.keys(items).map(id=>items[id]+" × "+find(id).name);
+    const pm=PAY[document.querySelector("[name=pm]:checked").value][0],no="DB-"+Math.floor(100000+Math.random()*900000),T=totals(items),tot=T.total;
+    const its=Object.keys(items).map(id=>({n:find(id).name,q:items[id],p:find(id).price}));
     for(const id in items)find(id).stock-=items[id];
-    orders.push({no,email:me.email,date:new Date().toLocaleString("en-PH"),items:its,pm,total:tot});store.set("db_orders",orders);
+    orders.push({no,email:me.email,date:new Date().toLocaleString("en-PH"),name:n,phone:ph,addr:ad,items:its,pm,sub:T.sub,disc:T.d,ship:T.ship,total:tot});store.set("db_orders",orders);
     store.set("db_stock",Object.fromEntries(P.map(p=>[p.id,p.stock])));
     if(items===cart){cart={};disc=0;$("#vcode").value=""}drawCart();grid();
-    modal(`<h2>Order placed!</h2><p>Thank you, <span id="who"></span>. Your order <strong>${no}</strong> is being packed.</p><p>Payment: ${pm}<br>Total: ${peso(tot)}</p><button class="primary" id="done">Keep shopping</button>`);
-    $("#who").textContent=n;$("#done").onclick=closeModal;
+    modal(`<h2>Order placed!</h2><p class="hint">Your order is being packed. Keep this receipt.</p>${receipt(orders[orders.length-1])}<button class="primary noprint" id="pr">Print or save receipt</button><button class="rm noprint" style="margin-top:10px" id="done">Keep shopping</button>`);
+    $("#pr").onclick=()=>window.print();$("#done").onclick=closeModal;
   };
 }
 $("#checkout").onclick=()=>{if(me)startCheckout();else{openCart(false);authModal("Please log in or register to check out.",startCheckout)}};
 
+function receipt(o){
+  const rows=o.items.map(i=>`<tr><td>${esc(i.n)} × ${i.q}</td><td>${peso(i.p*i.q)}</td></tr>`).join("");
+  return `<div class="rc"><h3>Aizel’s Tiny Charms</h3><p class="hint" style="text-align:center">Order receipt</p>
+  <p><strong>Order no:</strong> ${esc(o.no)}<br><strong>Date:</strong> ${esc(o.date)}</p>
+  <p><strong>Name:</strong> ${esc(o.name)}<br><strong>Email:</strong> ${esc(o.email)}<br><strong>Mobile:</strong> ${esc(o.phone)}<br><strong>Address:</strong> ${esc(o.addr)}</p>
+  <table>${rows}<tr class="sep"><td>Subtotal</td><td>${peso(o.sub)}</td></tr>${o.disc?`<tr><td>Discount</td><td>−${peso(o.disc)}</td></tr>`:""}<tr><td>Shipping</td><td>${o.ship?peso(o.ship):"Free"}</td></tr><tr class="tot"><td>Total</td><td>${peso(o.total)}</td></tr></table>
+  <p><strong>Payment method:</strong> ${esc(o.pm)}</p><p class="hint" style="text-align:center">Thank you for shopping with us!</p></div>`}
 function acctBtn(){$("#acct").textContent=me?"Hi, "+me.name.split(" ")[0]:"Log in"}
 function authModal(msg,after){
   modal(`<h2>Welcome</h2>${msg?`<p class="hint">${msg}</p>`:""}
@@ -276,7 +285,7 @@ function acctModal(){
   $("#un").textContent=me.name;$("#um").textContent=me.email;$("#cl").onclick=closeModal;
   $("#lo").onclick=()=>{me=null;store.set("db_me",null);acctBtn();closeModal();toast("Logged out")};
   $("#mo").onclick=()=>{const l=orders.filter(o=>o.email===me.email).reverse();
-    modal(`<h2>My orders</h2>${l.length?l.map(o=>`<div class="o"><strong>${esc(o.no)}</strong> on ${esc(o.date)}<br>${o.items.map(esc).join(", ")}<br>${esc(o.pm)}, total ${peso(o.total)}</div>`).join(""):`<p class="hint">No orders yet. Your finished orders will show up here.</p>`}<button class="primary" id="ok" style="margin-top:12px">Close</button>`);$("#ok").onclick=closeModal};
+    modal(`<h2>My orders</h2>${l.length?l.map(o=>o.name?`<div class="o">${receipt(o)}</div>`:`<div class="o"><strong>${esc(o.no)}</strong> on ${esc(o.date)}<br>${o.items.map(esc).join(", ")}<br>${esc(o.pm)}, total ${peso(o.total)}</div>`).join(""):`<p class="hint">No orders yet. Your finished orders will show up here.</p>`}<button class="primary" id="ok" style="margin-top:12px">Close</button>`);$("#ok").onclick=closeModal};
 }
 $("#acct").onclick=()=>me?acctModal():authModal("",null);
 $("#reset").onclick=()=>{["db_cart","db_stock","db_orders","db_users","db_me"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
