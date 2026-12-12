@@ -168,7 +168,7 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clea
 function chips(){const c=["All",...new Set(P.map(p=>p.cat))];$("#chips").innerHTML=c.map(x=>`<button class="chip" aria-pressed="${x===cat}" data-c="${x}">${x}</button>`).join("")}
 function grid(){
   const q=$("#search").value.trim().toLowerCase();
-  let l=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
+  let l=P.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+" "+p.cat).toLowerCase().includes(q));
   if(sort==="lo")l.sort((a,b)=>a.price-b.price);if(sort==="hi")l.sort((a,b)=>b.price-a.price);if(sort==="az")l.sort((a,b)=>a.name.localeCompare(b.name));
   $("#grid").innerHTML=l.length?l.map(p=>{
     const out=p.stock<1,low=p.stock>0&&p.stock<=3,inCart=cart[p.id]||0;
